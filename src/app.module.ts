@@ -1,9 +1,30 @@
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { JwtModule } from '@nestjs/jwt';
+import { PassportModule } from '@nestjs/passport';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
-  imports: [],
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: 'localhost',
+      port: 5432,
+      username: 'shop_user',
+      password: 'mydb123',
+      database: 'shop_db',
+      autoLoadEntities: true,
+      synchronize: true,
+    }),
+    PassportModule,
+    JwtModule.register({
+      secret: 'super-secret-key-change-in-production',
+      signOptions: { expiresIn: '1h' },
+    }),
+    AuthModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
