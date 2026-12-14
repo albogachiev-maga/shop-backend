@@ -7,6 +7,8 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { ProductsModule } from './products/products.module';  // ← ДОБАВЬ
 import { OrdersModule } from './orders/orders.module';
+import { MongooseModule } from '@nestjs/mongoose';
+import { ReviewsModule } from './reviews/reviews.module';
 
 @Module({
   imports: [
@@ -19,7 +21,8 @@ import { OrdersModule } from './orders/orders.module';
       database: 'shop_db',
       autoLoadEntities: true,
       synchronize: true,
-    }),
+    }),    
+    MongooseModule.forRoot('mongodb://localhost:27017/shop_reviews'),
     PassportModule,
     JwtModule.register({
       secret: 'super-secret-key-change-in-production',
@@ -28,6 +31,7 @@ import { OrdersModule } from './orders/orders.module';
     AuthModule,
     ProductsModule,  // ← ДОБАВЬ
     OrdersModule,
+    ReviewsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
