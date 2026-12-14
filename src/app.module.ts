@@ -5,6 +5,7 @@ import { PassportModule } from '@nestjs/passport';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
+import { ProductsModule } from './products/products.module';  // ← ДОБАВЬ
 
 @Module({
   imports: [
@@ -24,8 +25,9 @@ import { AuthModule } from './auth/auth.module';
       signOptions: { expiresIn: '1h' },
     }),
     AuthModule,
+    ProductsModule,  // ← ДОБАВЬ
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule {} 
