@@ -6,6 +6,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { ProductsModule } from './products/products.module';  // ← ДОБАВЬ
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { ProductsModule } from './products/products.module';  // ← ДОБАВ�
     }),
     AuthModule,
     ProductsModule,  // ← ДОБАВЬ
+    OrdersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
